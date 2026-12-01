@@ -22,7 +22,7 @@ Pushary hosts the phone delivery, the decision record, the one-use execution per
 
 ```sh
 pip install pushary-haystack==0.1.2
-export PUSHARY_API_KEY=pk_xxx.sk_xxx
+export PUSHARY_API_KEY=pk_xxx.xxx
 ```
 
 ```python
