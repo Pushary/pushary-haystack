@@ -5,7 +5,7 @@ import math
 import os
 import time
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Optional
 
 from haystack import component, default_from_dict, default_to_dict
 from haystack.utils import deserialize_callable, serialize_callable
@@ -26,11 +26,12 @@ class PusharyProtectedAction:
         external_id: str, run_id: str, call_id: str, action: str,
         target: str, revision: str, expires_at: int,
         api_key_env: str = "PUSHARY_API_KEY", timeout_seconds: float = 0,
+        fallback: Optional[dict] = None,
     ):
         config = dict(tenant_id=tenant_id, external_id=external_id, run_id=run_id,
                       call_id=call_id, action=action, target=target, revision=revision,
                       expires_at=expires_at, api_key_env=api_key_env,
-                      timeout_seconds=timeout_seconds)
+                      timeout_seconds=timeout_seconds, fallback=fallback)
         for name, limit in dict(tenant_id=120, external_id=256, run_id=200,
                                 call_id=200, action=100, target=80,
                                 revision=200, api_key_env=200).items():
@@ -61,7 +62,7 @@ class PusharyProtectedAction:
         remaining = config["expires_at"] - time.time()
         if remaining <= 0:
             return {"blocked": "Operation expired; no action executed."}
-        identity = {k: v for k, v in config.items() if k not in ("api_key_env", "timeout_seconds")}
+        identity = {k: v for k, v in config.items() if k not in ("api_key_env", "timeout_seconds", "fallback")}
         binding = decision_fingerprint({**identity, "parameters": parameters})
         protect = AdapterKernel("the Haystack component").create_protect(
             api_key=os.environ[config["api_key_env"]], policy=False,
@@ -69,6 +70,7 @@ class PusharyProtectedAction:
             # The separately persisted operation deadline is checked before execution.
             expires_in_seconds=3600,
             timeout_seconds=config["timeout_seconds"],
+            fallback=config["fallback"],
         )
 
         def execute():

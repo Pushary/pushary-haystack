@@ -117,6 +117,10 @@ def main():
         assert "blocked" in run() and len(sql("select * from effects")) == 1
         assert sql("select state from permits") == [("succeeded",)]
 
+        reset(); fallback = {"team": {"targetKind": "role", "targetRole": "admin"}, "afterSeconds": 300}
+        assert "blocked" in run({**config, "fallback": fallback})
+        assert json.loads(sql("select body from decisions")[0][0])["fallback"] == fallback
+
         reset(); assert "blocked" in run(CHECK_TOOL="1")
         sql("update decisions set status='yes'")
         assert run(CHECK_TOOL="1")["result"] == parameters
