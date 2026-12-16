@@ -16,6 +16,8 @@ Phone approvals for Haystack agents. Your agent asks, your user taps Approve or 
 2. When the pipeline reaches the protected action, a push notification titled with your product name arrives, such as **Acme needs your approval**. The question names the action, its target and every parameter you pass.
 3. They tap Approve or Deny. The action runs only after a yes, and at most once for that approval. A no, or no answer, runs nothing.
 
+**Miss the push and Pushary calls them.** With a full-access key, turn on calls and confirm your brand name in your Pushary dashboard under **Calls**. A yes-or-no approval your customer leaves unanswered then rings their phone: "Hi Sam, this is Pushary calling for Acme." They answer out loud, and your code gets the answer as if they had tapped it. They opt in first: they turn calls on in the Pushary app and confirm their number on a free test call. A key bound to one customer never places a call. The call rings 2 minutes after the decision opens unless you set another delay. Outside the customer's calling hours (8 to 21 by default) it waits for the next window if the decision is still open then, and past their daily call limit it does not ring. With about 20 seconds of ringing and up to 3 minutes of talk, the decision must stay open, and your code must still take the answer, for at least 6 minutes after it opens. [Pause and resume](#pause-stop-the-worker-then-resume) rather than waiting inside the request. Partner Launch, Growth and Scale include 30, 300 and 1,000 call minutes a month, metered past that up to a monthly spend cap you set. Calls start once your Partner plan is paid. [How calls work](https://github.com/Pushary/pushary-python#ring-the-end-user-when-nobody-answers)
+
 Pushary hosts the phone delivery, the decision record, the one-use execution permit and the [audit log](https://pushary.com/docs/agents/audit-log?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-haystack&utm_content=readme). Your app keeps its own sign-in, the saved pipeline and operation, and the handler that does the work.
 
 ## Quick start
@@ -67,7 +69,9 @@ permits. This package is maintained by Pushary and licensed under MIT.
 You need a [Pushary Partner account](https://pushary.com/sign-up?from=agent&plan=partner&utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-haystack&utm_content=partner-start)
 and a customer enrolled through your application's `client.enroll(external_id)`
 flow. Keep the full API key on the server in `PUSHARY_API_KEY`.
-Use a key for the authenticated tenant, preferably bound to the customer. Never
+Use a key for the authenticated tenant, preferably bound to the customer. A key
+bound to the customer never places a phone call; use a full-access key for
+decisions that should ring the customer when they miss the push. Never
 let a model select tenant, recipient, handler, run ID, call ID, or deadline.
 
 To expose it to a Haystack Agent, wrap the configured component with the native

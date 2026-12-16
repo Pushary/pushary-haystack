@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pushary-haystack"
-version = "0.2.0"
-description = "Phone approvals for Haystack agents. Your agent asks, your user taps Approve or Deny."
+version = "0.2.1"
+description = "Phone approvals for Haystack agents. Your agent asks, your user taps Approve or Deny. Miss the push and Pushary can call them."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Pushary", email = "business@pushary.com" }]
-keywords = ["haystack", "human-in-the-loop", "approvals", "ai-agents", "approval", "tool-approval"]
+keywords = ["haystack", "human-in-the-loop", "approvals", "ai-agents", "approval", "tool-approval", "phone-call"]
 dependencies = ["pushary>=2.17.0,<3", "haystack-ai>=3.1,<4"]
 
 [project.urls]
