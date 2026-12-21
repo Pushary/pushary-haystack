@@ -23,7 +23,7 @@ Pushary hosts the phone delivery, the decision record, the one-use execution per
 ## Quick start
 
 ```sh
-pip install pushary-haystack==0.1.2
+pip install pushary-haystack==0.2.1
 export PUSHARY_API_KEY=pk_xxx.xxx
 ```
 
@@ -122,8 +122,8 @@ Clone the repository to run the complete local-order demonstration:
 ```sh
 git clone https://github.com/Pushary/pushary-haystack.git
 cd pushary-haystack
-git checkout 8072ab8f4c61d856dd75209108a7bfbc6afa09ef
-pip install pushary-haystack==0.1.2
+git checkout 9dacdf439d0194c3de07d69209196f511f2f4c68
+pip install pushary-haystack==0.2.1
 # Export PUSHARY_API_KEY securely, then use an enrolled test customer's ID.
 python examples/order_approval.py start YOUR_TEST_CUSTOMER_ID
 # The process exits. Answer on the customer's phone, then start a new process:
