@@ -9,6 +9,7 @@ Phone approvals for Haystack agents. Your agent asks, your user taps Approve or 
 - A Pushary Partner plan, from $99 a month. [Start the trial](https://pushary.com/sign-up?from=agent&plan=partner&utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-haystack&utm_content=partner-start).
 - An API key from [Partner onboarding](https://pushary.com/onboarding/partner?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-haystack&utm_content=partner-start), set as `PUSHARY_API_KEY`.
 - Your users install the free Pushary app ([iPhone](https://apps.apple.com/us/app/pushary/id6785677563), [Android](https://play.google.com/store/apps/details?id=com.pushary.app)). They never sign up or pay.
+- No phone at hand? Test with a [sandbox key](https://pushary.com/docs/agents/embed-testing?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-haystack&utm_content=guide#api-sandbox) in place of the live one. Any plan or trial can make one. A simulator answers right away, with yes or the first option, and nobody gets a notification. There is no customer to connect first.
 
 ## What your customer gets
 
@@ -66,9 +67,11 @@ executes the action. `PusharyProtectedAction` uses the existing [Pushary Python
 SDK](https://github.com/Pushary/pushary-python) for delivery and one-use execution
 permits. This package is maintained by Pushary and licensed under MIT.
 
-You need a [Pushary Partner account](https://pushary.com/sign-up?from=agent&plan=partner&utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-haystack&utm_content=partner-start)
+To ask real customers you need a [Pushary Partner account](https://pushary.com/sign-up?from=agent&plan=partner&utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-haystack&utm_content=partner-start)
 and a customer enrolled through your application's `client.enroll(external_id)`
-flow. Keep the full API key on the server in `PUSHARY_API_KEY`.
+flow. To run the example below, a
+[sandbox key](https://pushary.com/docs/agents/embed-testing?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-haystack&utm_content=guide#api-sandbox)
+is enough. Keep the full API key on the server in `PUSHARY_API_KEY`.
 Use a key for the authenticated tenant, preferably bound to the customer. A key
 bound to the customer never places a phone call; use a full-access key for
 decisions that should ring the customer when they miss the push. Never
@@ -125,6 +128,8 @@ cd pushary-haystack
 git checkout 9dacdf439d0194c3de07d69209196f511f2f4c68
 pip install pushary-haystack==0.2.1
 # Export PUSHARY_API_KEY securely, then use an enrolled test customer's ID.
+# With a sandbox key any ID works. The simulator says yes at once, so `start` already
+# releases the order and `resume` is refused, because that yes is used up.
 python examples/order_approval.py start YOUR_TEST_CUSTOMER_ID
 # The process exits. Answer on the customer's phone, then start a new process:
 python examples/order_approval.py resume
@@ -134,7 +139,8 @@ The first command writes `operation.json` exclusively, preserving the original
 recipient, IDs, inputs, handler, and expiry. The second reads that exact state.
 An approval writes a local SQLite order in `orders.db`; denial does not. Repeated
 resumption cannot spend the same permit twice. Use a fresh private directory for
-each demonstration. This sends a real decision, but makes no shipment or payment.
+each demonstration. A live key asks on the customer's phone, and a sandbox key asks a
+simulator. Neither makes a shipment or payment.
 
 ## Retry and failure behavior
 
