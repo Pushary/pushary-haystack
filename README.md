@@ -178,7 +178,7 @@ Questions or bugs: [GitHub issues](https://github.com/Pushary/pushary-haystack/i
 
 ## Runtime requirements
 
-Python 3.10+; tested with Haystack 3.1.1 and Pushary 2.1.1.
+Python 3.10+; tested with Haystack 3.1.1 and Pushary 2.24.0.
 
 ## Links
 

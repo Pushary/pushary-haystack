@@ -17,5 +17,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install build
       - run: python -m build
-      - run: python -m pip install dist/*.whl haystack-ai==3.1.1 pushary==2.1.1
+      - run: python -m pip install dist/*.whl haystack-ai==3.1.1
       - run: python checks/check_component.py
